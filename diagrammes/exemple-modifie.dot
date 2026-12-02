@@ -1,0 +1,38 @@
+digraph G {
+graph [rankdir=TB, bgcolor="white", nodesep=.25, ranksep=.7];
+node [shape=plain,fontname="Helvetica",fontsize=11];
+edge [color="#344054", arrowsize=.7];
+ProduitA [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#E9EEF5"><B><I>ProduitA</I></B></TD></TR><TR><TD ALIGN="LEFT">+ methodeA() : void</TD></TR></TABLE>>];
+ProduitA1 [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#E9EEF5"><B>ProduitA1</B></TD></TR><TR><TD ALIGN="LEFT">+ methodeA() : void</TD></TR></TABLE>>];
+ProduitA2 [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#E9EEF5"><B>ProduitA2</B></TD></TR><TR><TD ALIGN="LEFT">+ methodeA() : void</TD></TR></TABLE>>];
+ProduitA3 [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#E9EEF5"><B>ProduitA3</B></TD></TR><TR><TD ALIGN="LEFT">+ methodeA() : void</TD></TR></TABLE>>];
+ProduitB [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#E9EEF5"><B><I>ProduitB</I></B></TD></TR><TR><TD ALIGN="LEFT">+ methodeB() : void</TD></TR></TABLE>>];
+ProduitB1 [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#E9EEF5"><B>ProduitB1</B></TD></TR><TR><TD ALIGN="LEFT">+ methodeB() : void</TD></TR></TABLE>>];
+ProduitB2 [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#E9EEF5"><B>ProduitB2</B></TD></TR><TR><TD ALIGN="LEFT">+ methodeB() : void</TD></TR></TABLE>>];
+ProduitB3 [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#E9EEF5"><B>ProduitB3</B></TD></TR><TR><TD ALIGN="LEFT">+ methodeB() : void</TD></TR></TABLE>>];
+IProduitFactory [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#E9EEF5"><B>&lt;&lt;interface&gt;&gt;<BR/>IProduitFactory</B></TD></TR><TR><TD ALIGN="LEFT">+ getProduitA() : ProduitA<BR ALIGN="LEFT"/>+ getProduitB() : ProduitB</TD></TR></TABLE>>];
+ProduitFactory1 [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#E9EEF5"><B>ProduitFactory1</B></TD></TR><TR><TD ALIGN="LEFT">+ getProduitA() : ProduitA<BR ALIGN="LEFT"/>+ getProduitB() : ProduitB</TD></TR></TABLE>>];
+ProduitFactory2 [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#E9EEF5"><B>ProduitFactory2</B></TD></TR><TR><TD ALIGN="LEFT">+ getProduitA() : ProduitA<BR ALIGN="LEFT"/>+ getProduitB() : ProduitB</TD></TR></TABLE>>];
+ProduitFactory3 [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#E9EEF5"><B>ProduitFactory3</B></TD></TR><TR><TD ALIGN="LEFT">+ getProduitA() : ProduitA<BR ALIGN="LEFT"/>+ getProduitB() : ProduitB</TD></TR></TABLE>>];
+Client [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#E9EEF5"><B>Client</B></TD></TR><TR><TD ALIGN="LEFT">+ main(args: String[]) : void</TD></TR></TABLE>>];
+{rank=same; ProduitA; IProduitFactory; ProduitB;}
+{rank=same; ProduitA1; ProduitA2; ProduitA3; ProduitB1; ProduitB2; ProduitB3; ProduitFactory1; ProduitFactory2; ProduitFactory3;}
+ProduitA -> ProduitA1 [dir=back,arrowtail=empty];
+ProduitA -> ProduitA2 [dir=back,arrowtail=empty];
+ProduitA -> ProduitA3 [dir=back,arrowtail=empty];
+ProduitB -> ProduitB1 [dir=back,arrowtail=empty];
+ProduitB -> ProduitB2 [dir=back,arrowtail=empty];
+ProduitB -> ProduitB3 [dir=back,arrowtail=empty];
+IProduitFactory -> ProduitFactory1 [dir=back,arrowtail=empty,style=dashed];
+ProduitFactory1 -> ProduitA1 [style=dashed,arrowhead=open,constraint=false,color="#718096"];
+ProduitFactory1 -> ProduitB1 [style=dashed,arrowhead=open,constraint=false,color="#718096"];
+IProduitFactory -> ProduitFactory2 [dir=back,arrowtail=empty,style=dashed];
+ProduitFactory2 -> ProduitA2 [style=dashed,arrowhead=open,constraint=false,color="#718096"];
+ProduitFactory2 -> ProduitB2 [style=dashed,arrowhead=open,constraint=false,color="#718096"];
+IProduitFactory -> ProduitFactory3 [dir=back,arrowtail=empty,style=dashed];
+ProduitFactory3 -> ProduitA3 [style=dashed,arrowhead=open,constraint=false,color="#718096"];
+ProduitFactory3 -> ProduitB3 [style=dashed,arrowhead=open,constraint=false,color="#718096"];
+Client -> ProduitA [style=dashed,arrowhead=open];
+Client -> ProduitB [style=dashed,arrowhead=open];
+Client -> IProduitFactory [style=dashed,arrowhead=open];
+}

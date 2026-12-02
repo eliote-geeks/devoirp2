@@ -1,0 +1,9 @@
+Utilisation de la fabrique 1
+ProduitA1.methodeA()
+ProduitB1.methodeB()
+Utilisation de la fabrique 2
+ProduitA2.methodeA()
+ProduitB2.methodeB()
+Utilisation de la fabrique 3
+ProduitA3.methodeA()
+ProduitB3.methodeB()
